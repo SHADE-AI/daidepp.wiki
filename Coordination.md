@@ -23,7 +23,7 @@ In order for bots using DAIDE++ to properly coordinate, there needs to be a reas
 - Conditionals:
   - `IFF`
 - Utility Bounds:
-  - `UUB` and `UUL`
+  - `UUB` and `ULB`
 
 
 Any teams that wish to add the tokens they are hoping to support can add them here or propose them in future meetings.
