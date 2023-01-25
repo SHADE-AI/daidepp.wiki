@@ -25,6 +25,27 @@ In order for bots using DAIDE++ to properly coordinate, there needs to be a reas
 - Utility Bounds:
   - `UUB` and `ULB`
 
+We send 2 types of messages: proposals or threats. Proposals sometimes include a utility lower bound (ULB) but always have an XDO for every unit of the receiving power. Threats always use utility bounds as rewards or punishments.
+
+Example proposal message:
+> PRP ( AND ( ULB ( GER 0.8 ) ) ( XDO ( ( GER AMY BEL ) MTO HOL ) ) ( XDO ( ( GER AMY BER ) MTO SIL ) ) ( XDO ( ( GER AMY KIE ) MTO DEN ) ) ( XDO ( ( GER AMY RUH ) MTO HOL ) ) ( XDO ( ( GER FLT GOB ) MTO BAL ) ) ( XDO ( ( GER FLT SWE ) SUP ( GER AMY KIE ) MTO DEN ) ) )
+
+#### Copied from daide-specification.md
+Strategy Robot Note: We intend to use INS to indicate active punishment or reward (changing our move to enfore the utility bound). In contrast, PRP indicates that we predict the utility bound is correct without our active enforcement.
+
+These examples use a single XDO as the condition, but the condition may also be an AND of multiple XDOs.
+
+Example threat message sent from England to Germany:
+> IFF (XDO((GER AMY BER) MTO MUN)) THN (PRP (ULB (GER 0.8))) ELS (INS (UUB (GER 0.1)))
+
+This is a threat from England to Germany that says if you move BER to MUN then I predict you will get at least 0.8 utility, but if you do anything else I will move to prevent you from getting more than 0.1 utility. In this case we are actively punishing Germany.
+
+Example threat message sent from England to Germany:
+> IFF (XDO((GER AMY BER) MTO MUN)) THN (PRP (ULB (GER 0.8))) ELS (PRP (UUB (GER 0.3)))
+
+This is a threat from England to Germany that says if you move BER to MUN then I predict you will get at least 0.8 utility, but if you do anything else I will predict you will get at most 0.3 utility. In this case we are not actively punishing or rewarding, we are just sharing the results of our game theory analysis.
+
+Note that we also support receiving PCE and ALY tokens but interpret both in the same way (none of the participants attack any of the other participants supply centers or units). 
 
 Any teams that wish to add the tokens they are hoping to support can add them here or propose them in future meetings.
 
