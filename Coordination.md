@@ -1,3 +1,5 @@
+*[Link](https://docs.google.com/spreadsheets/d/1LJfE0PXqPMWargaLS-KSYXpq9nkrs6aW1mwhlfmip-A/edit#gid=0) to DAIDE Semantics Spreadsheet*
+
 In order for bots using DAIDE++ to properly coordinate, there needs to be a reasonable intersection of supported messages and agreements. This is discussed below.
 
 ## Tokens to support by team:
